@@ -1,0 +1,19 @@
+services:
+  immich-machine-learning:
+    image: localhost/immich-ml-hailo:3.4.2
+    pull_policy: never
+    devices:
+      - "${HAILO_DEVICE:-/dev/h1x-0}:${HAILO_DEVICE:-/dev/h1x-0}"
+    volumes:
+      - model-cache:/cache
+    environment:
+      MACHINE_LEARNING_MODEL_REVISION: v2
+      MACHINE_LEARNING_WORKERS: "1"
+      IMMICH_HAILO_FACE: "${IMMICH_HAILO_FACE:-1}"
+      IMMICH_HAILO_OCR: "${IMMICH_HAILO_OCR:-1}"
+    restart: always
+    healthcheck:
+      disable: false
+
+volumes:
+  model-cache:
