@@ -146,6 +146,7 @@ class HailoModelMixin:
                 try:
                     if _device is None:
                         params = VDevice.create_params()
+                        params.group_id = os.getenv("HAILO_VDEVICE_GROUP_ID", "SHARED")
                         params.scheduling_algorithm = HailoSchedulingAlgorithm.ROUND_ROBIN
                         _device = _resources.enter_context(VDevice(params))
                     _sessions[spec] = self.session_type(spec, _device)
